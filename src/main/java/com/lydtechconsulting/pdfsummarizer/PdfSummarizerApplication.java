@@ -36,18 +36,11 @@ public class PdfSummarizerApplication implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         String fileName = "/Streambased-Reference-Architecture.pdf";
-        String summary;
-        if(getNumberOfPages(new ClassPathResource(fileName).getFile()) > 100) {
-            // PDF has more than 100 pages so we need to extract the text and send that to Claude
-            System.out.println("Extracting text from PDF.");
-            var pdfFile = new ClassPathResource(fileName).getFile();
-            summary = this.summarize(this.getTextFromPdf(pdfFile));
-        } else {
-            // Send the PDF directly to Claude to summarise
-            System.out.println("Sending PDF directly to Claude.");
-            var pdfResource = new ClassPathResource(fileName);
-            summary = this.summarize(new Media(Media.Format.DOC_PDF, pdfResource));
-        }
+
+        System.out.println("Extracting text from PDF.");
+        var pdfFile = new ClassPathResource(fileName).getFile();
+        String summary = this.summarize(this.getTextFromPdf(pdfFile));
+
         System.out.println("Summary: " + summary);
     }
 
